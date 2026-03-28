@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع الرسمي | حسين الصالحي</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --deep-emerald: #06402b;
+            --royal-gold: #d4af37;
+            --ivory: #fdfbf7;
+            --border-style: 15px solid;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: var(--ivory);
+            margin: 0;
+            color: #1a1a1a;
+            /* زخرفة إسلامية واضحة في الخلفية */
+            background-image: url('https://www.transparenttextures.com/patterns/islamic-exercise.png');
+        }
+
+        /* إطار زخرفي خارجي للموقع بالكامل */
+        .page-border {
+            border: 20px solid var(--deep-emerald);
+            border-image: url('https://www.transparenttextures.com/patterns/arabesque.png') 30 round;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* الهيدر والاسم */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(6, 64, 43, 0.9), rgba(6, 64, 43, 0.8));
+            color: var(--royal-gold);
+            border-bottom: 5px double var(--royal-gold);
+        }
+
+        .name-title {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+        }
+
+        /* نظام الأقسام (التبويبات) */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            background: var(--royal-gold);
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 1.2rem;
+            color: var(--deep-emerald);
+            padding: 10px 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--deep-emerald);
+            color: var(--royal-gold);
+            border-radius: 5px;
+        }
+
+        /* محتوى الأقسام */
+        .content-section {
+            display: none; /* مخفي افتراضياً */
+            padding: 60px 10% ;
+            min-height: 600px;
+        }
+
+        .active-section {
+            display: block;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* زخرفة العناوين */
+        h2 {
+            font-family: 'Reem Kufi', sans-serif;
+            text-align: center;
+            color: var(--deep-emerald);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        h2::after {
+            content: " ❃ ";
+            display: block;
+            color: var(--royal-gold);
+            font-size: 1.5rem;
+        }
+
+        /* بطاقات الكتب الفاخرة */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .book-card {
+            background: white;
+            border: 2px solid var(--royal-gold);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 10px 10px 0px var(--deep-emerald);
+            transition: 0.4s;
+        }
+
+        .book-card:hover {
+            transform: scale(1.05);
+            box-shadow: 5px 5px 0px var(--royal-gold);
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--deep-emerald);
+            color: var(--royal-gold);
+            text-align: center;
+            padding: 40px;
+            border-top: 5px solid var(--royal-gold);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="page-border">
+    <header>
+        <div data-aos="fade-down">
+            <h1 class="name-title">حسين كريم</h1>
+            <p style="font-size: 1.5rem; color: #fff;">صحفي و باحث</p>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="openSection(event, 'home')">الرئيسية</button>
+        <button class="nav-btn" onclick="openSection(event, 'bio')">السيرة الذاتية</button>
+        <button class="nav-btn" onclick="openSection(event, 'library')">المكتبة</button>
+        <button class="nav-btn" onclick="openSection(event, 'articles')">المقالات</button>
+    </div>
+
+    <section id="home" class="content-section active-section">
+        <h2>مرحباً بكم في الموقع الرسمي</h2>
+        <p style="text-align: center; font-size: 1.4rem;">
+            هذا الفضاء مخصص لنتاج الأستاذ حسين كريم ة، 
+            انتظرونا قريباً الموقع تحت العمل حالياً والتطوير
+        </p>
+    </section>
+
+    <section id="bio" class="content-section">
+        <h2>عن حسين كريم</h2>
+        <div style="background: rgba(212, 175, 55, 0.1); padding: 30px; border-right: 10px solid var(--royal-gold);">
+            <p> حسين كريم باحث متمكن في التراث الإسلامي وله مساهمات أدبية في الشعر  ...</p>
+            <ul>
+                <li>كلاوجي درجة اولى  (مثال)</li>
+                <li>حاصل على جائزة نوبل للسلام في الجالحية</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="library" class="content-section">
+        <h2>المؤلفات والكتب</h2>
+        <div class="book-grid">
+            <div class="book-card">
+                <h3>كتاب: احباب الروح </h3>
+                <p>دراسة عن الكلاوات والتسليك </p>
+            </div>
+            <div class="book-card">
+                <h3>ديوان: قوافي التمضرط</h3>
+                <p>مجموعة شعرية في الأدب الكلاوات</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="articles" class="content-section">
+        <h2>أحدث المقالات والبحوث</h2>
+        <article style="border-bottom: 1px solid #ccc; padding: 20px 0;">
+            <h3>مقال: أثر خباثةالناصرية في العراق وعلى العراقيين</h3>
+            <p>تاريخ النشر: مارس 2026</p>
+        </article>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة  حسين كريم &copy; 2026</p>
+    </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+
+    function openSection(evt, sectionName) {
+        var i, content, navlinks;
+        
+        // إخفاء جميع الأقسام
+        content = document.getElementsByClassName("content-section");
+        for (i = 0; i < content.length; i++) {
+            content[i].classList.remove("active-section");
+        }
+
+        // إزالة الكلاس النشط من الأزرار
+        navlinks = document.getElementsByClassName("nav-btn");
+        for (i = 0; i < navlinks.length; i++) {
+            navlinks[i].classList.remove("active");
+        }
+
+        // إظهار القسم المطلوب وإضافة كلاس نشط للزر
+        document.getElementById(sectionName).classList.add("active-section");
+        evt.currentTarget.classList.add("active");
+        
+        // تمرير الصفحة للأعلى عند التبديل
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
