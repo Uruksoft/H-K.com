@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الاحترافية | حسين كريم</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --deep-emerald: #06402b; --royal-gold: #d4af37; --ivory: #fdfbf7; --text-color: #1a1a1a; --card-bg: white; --input-bg: white; }
+        body.dark-mode { --deep-emerald: #04291c; --royal-gold: #b39230; --ivory: #121212; --text-color: #e0e0e0; --card-bg: #1e1e1e; --input-bg: #2a2a2a; }
+        body { font-family: 'Amiri', serif; background-color: var(--deep-emerald); background-image: url('https://www.transparenttextures.com/patterns/islamic-exercise.png'); color: var(--text-color); margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; transition: background-color 0.4s, color 0.4s; }
+        
+        .dark-mode-btn { position: absolute; top: 20px; left: 20px; z-index: 1000; background: rgba(253, 251, 247, 0.9); border: 1px solid var(--royal-gold); color: var(--deep-emerald); padding: 8px 15px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: 0.3s; }
+        .dark-mode-btn:hover { background: var(--royal-gold); color: var(--deep-emerald); transform: scale(1.1); }
+        
+        .custom-alert { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: var(--deep-emerald); color: var(--royal-gold); padding: 15px 30px; border-radius: 8px; z-index: 10000; box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-family: 'Reem Kufi', sans-serif; font-size: 1.2rem; text-align: center; border: 2px solid var(--royal-gold); transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 10px; font-weight: bold; min-width: 250px; }
+        .custom-alert.show { top: 30px; }
+
+        .admin-container { background: var(--card-bg); color: var(--text-color); width: 95%; max-width: 900px; border-radius: 15px; border: 4px solid var(--royal-gold); box-shadow: 0 15px 50px rgba(0,0,0,0.6); overflow: hidden; display: none; margin-top: 80px; margin-bottom: 20px; }
+        .login-card { background: var(--card-bg); padding: 40px; border-radius: 15px; border: 3px solid var(--royal-gold); text-align: center; width: 350px; box-shadow: 0 15px 50px rgba(0,0,0,0.6); margin-top: auto; margin-bottom: auto; }
+        .login-card h1 { font-family: 'Reem Kufi', sans-serif; color: var(--deep-emerald); }
+        
+        .admin-header { background: var(--deep-emerald); padding: 20px; color: var(--royal-gold); display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--royal-gold); flex-wrap: wrap; gap: 10px; }
+        .admin-header h2 { font-family: 'Reem Kufi', sans-serif; margin: 0; }
+        .admin-nav { background: var(--royal-gold); display: flex; flex-wrap: wrap; padding: 5px; }
+        .nav-link { padding: 10px 15px; color: var(--deep-emerald); text-decoration: none; font-weight: bold; font-family: 'Reem Kufi', sans-serif; cursor: pointer; transition: 0.3s; font-size: 0.95rem; }
+        .nav-link:hover, .nav-link.active { background: var(--deep-emerald); color: var(--royal-gold); border-radius: 5px; }
+        
+        .admin-content { padding: 30px; }
+        .form-section { display: none; }
+        .form-section.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: var(--deep-emerald); }
+        input, textarea, select { width: 100%; padding: 12px; border: 1px solid var(--royal-gold); border-radius: 8px; box-sizing: border-box; font-family: 'Amiri', serif; font-size: 1rem; background: var(--input-bg); color: var(--text-color); transition: 0.3s; outline: none; }
+        input:focus, textarea:focus, select:focus { border-color: var(--deep-emerald); box-shadow: 0 0 5px rgba(6, 64, 43, 0.2); }
+        
+        .btn-action { background: var(--deep-emerald); color: var(--royal-gold); padding: 15px 30px; border: none; border-radius: 8px; font-family: 'Reem Kufi', sans-serif; font-weight: bold; cursor: pointer; width: 100%; font-size: 1.2rem; transition: 0.3s; }
+        .btn-action:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn-return { background: transparent; border: 2px solid var(--royal-gold); color: var(--royal-gold); padding: 8px 15px; border-radius: 5px; cursor: pointer; font-family: 'Reem Kufi', sans-serif; transition: 0.3s; }
+        .btn-return:hover { background: var(--royal-gold); color: var(--deep-emerald); }
+        
+        .manage-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #ccc; background: rgba(0,0,0,0.02); margin-bottom: 10px; border-radius: 5px; }
+        .manage-item strong { color: var(--deep-emerald); font-size: 1.2rem; }
+        .manage-item span { font-size: 0.9rem; color: gray; margin-right: 10px; }
+        .btn-delete { background: #ff4d4d; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-family: 'Reem Kufi', sans-serif; font-weight: bold; transition: 0.3s; }
+        .btn-delete:hover { background: #cc0000; }
+        .btn-edit { background: var(--royal-gold); color: var(--deep-emerald); border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-family: 'Reem Kufi', sans-serif; font-weight: bold; transition: 0.3s; margin-left: 5px; }
+        .btn-edit:hover { background: #b39230; }
+
+        .admin-footer { width: 100%; text-align: center; padding: 20px; color: var(--ivory); font-family: 'Amiri', serif; margin-top: auto; }
+        .admin-footer strong { color: var(--royal-gold); font-family: 'Reem Kufi', sans-serif; }
+        
+        .developer-link { color: var(--royal-gold); text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block; font-family: 'Reem Kufi', sans-serif; }
+        .developer-link:hover { text-shadow: 0 0 10px var(--royal-gold); transform: scale(1.02); }
+
+        body.dark-mode label, body.dark-mode .login-card h1, body.dark-mode .manage-item strong { color: var(--royal-gold); }
+        body.dark-mode .manage-item { border-bottom-color: #444; background: rgba(255,255,255,0.02); }
+        body.dark-mode input:focus, body.dark-mode textarea:focus, body.dark-mode select:focus { border-color: var(--royal-gold); }
+    </style>
+</head>
+<body>
+
+<div id="custom-alert-box" class="custom-alert">
+    <i class="fas fa-bell"></i> <span id="custom-alert-msg">رسالة تنبيه</span>
+</div>
+
+    <button class="dark-mode-btn" onclick="toggleDarkMode()" title="الوضع الليلي">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
+    <div id="login-screen" class="login-card">
+        <i class="fas fa-user-shield" style="font-size: 3rem; color: var(--royal-gold); margin-bottom: 15px;"></i>
+        <h1>دخول الإدارة</h1>
+        <div class="form-group">
+            <input type="text" id="username" placeholder="اسم المستخدم" autocomplete="username" onkeypress="handleEnter(event, loginAdmin)">
+        </div>
+        <div class="form-group">
+            <input type="password" id="password" placeholder="كلمة المرور" autocomplete="current-password" onkeypress="handleEnter(event, loginAdmin)">
+        </div>
+        <button class="btn-action" onclick="loginAdmin()">دخول للوحة</button>
+        <button class="btn-return" style="width: 100%; margin-top: 15px; border-color: var(--deep-emerald); color: var(--deep-emerald);" onclick="window.location.href='index.html'">العودة للموقع</button>
+    </div>
+
+    <div id="admin-panel" class="admin-container">
+        <div class="admin-header">
+            <h2>لوحة إدارة المحتوى</h2>
+            <div>
+                <button class="btn-return" onclick="window.location.href='index.html'"><i class="fas fa-eye"></i> عرض الموقع</button>
+                <button class="btn-return" onclick="logoutAdmin()" style="border-color: #ff4d4d; color: #ff4d4d;"><i class="fas fa-sign-out-alt"></i> خروج</button>
+            </div>
+        </div>
+
+        <div class="admin-nav">
+            <div class="nav-link active" onclick="showTab('tab-home', this)">الرئيسية</div>
+            <div class="nav-link" onclick="showTab('tab-about', this)">من نحن</div>
+            <div class="nav-link" onclick="showTab('tab-topics', this)">الموضوعات</div>
+            <div class="nav-link" onclick="showTab('tab-misc', this)">منوعات</div>
+            <div class="nav-link" onclick="showTab('tab-articles', this)">المقالات</div>
+            <div class="nav-link" onclick="showTab('tab-library', this)">المكتبة</div>
+            <div class="nav-link" onclick="showTab('tab-manage', this); loadManageData();" style="color: #ff4d4d;">إدارة المنشورات</div>
+        </div>
+
+        <div class="admin-content">
+            <div id="tab-home" class="form-section active">
+                <h3>تحديث بيانات الصفحة الرئيسية</h3>
+                <div class="form-group">
+                    <label>عنوان الترحيب:</label>
+                    <input type="text" id="inp_welcome" placeholder="اكتب نص الترحيب هنا" onkeypress="handleEnter(event, saveHomeData)">
+                </div>
+                <button class="btn-action" onclick="saveHomeData()" id="btn-home-save">حفظ التعديلات</button>
+            </div>
+
+            <div id="tab-about" class="form-section">
+                <h3>تعديل السيرة الذاتية (من نحن)</h3>
+                <div class="form-group">
+                    <label>النص التعريفي:</label>
+                    <textarea rows="6" id="inp_bio" placeholder="اكتب تفاصيل السيرة الذاتية هنا..."></textarea>
+                </div>
+                <button class="btn-action" onclick="saveBioData()" id="btn-bio-save">تحديث السيرة</button>
+            </div>
+
+            <div id="tab-topics" class="form-section">
+                <h3>إضافة أو تعديل موضوع</h3>
+                <div class="form-group">
+                    <label>تصنيف الموضوع:</label>
+                    <select id="topic-category">
+                        <option value="political">سياسية</option>
+                        <option value="cultural">ثقافية</option>
+                        <option value="economic">اقتصادية</option>
+                        <option value="social">اجتماعية</option>
+                        <option value="religious">دينية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>عنوان الموضوع:</label>
+                    <input type="text" id="inp_topic_title" placeholder="اكتب العنوان">
+                </div>
+                <div class="form-group">
+                    <label>رابط صورة الموضوع (اختياري):</label>
+                    <input type="url" id="inp_topic_img" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>نص الموضوع:</label>
+                    <textarea rows="5" id="inp_topic_content" placeholder="محتوى الموضوع..."></textarea>
+                </div>
+                <button class="btn-action" onclick="saveTopicData()" id="btn-topic-save">نشر الموضوع</button>
+            </div>
+
+            <div id="tab-misc" class="form-section">
+                <h3>إضافة أو تعديل (منوعات)</h3>
+                <div class="form-group">
+                    <label>القسم:</label>
+                    <select id="misc-category">
+                        <option value="general">معلومات عامة</option>
+                        <option value="poetry">شعر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>العنوان:</label>
+                    <input type="text" id="inp_misc_title" placeholder="عنوان المشاركة">
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة المرفقة (اختياري):</label>
+                    <input type="url" id="inp_misc_img" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>النص أو القصيدة:</label>
+                    <textarea rows="6" id="inp_misc_content" placeholder="اكتب المحتوى هنا..."></textarea>
+                </div>
+                <button class="btn-action" onclick="saveMiscData()" id="btn-misc-save">نشر في المنوعات</button>
+            </div>
+
+            <div id="tab-articles" class="form-section">
+                <h3>نشر أو تعديل مقال</h3>
+                <div class="form-group">
+                    <label>عنوان المقال:</label>
+                    <input type="text" id="inp_art_title" placeholder="عنوان المقال">
+                </div>
+                <div class="form-group">
+                    <label>رابط صورة المقال (اختياري):</label>
+                    <input type="url" id="inp_art_img" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>محتوى المقال:</label>
+                    <textarea rows="8" id="inp_art_content" placeholder="اكتب مقالك هنا..."></textarea>
+                </div>
+                <button class="btn-action" onclick="saveArticleData()" id="btn-art-save">نشر المقال الآن</button>
+            </div>
+
+            <div id="tab-library" class="form-section">
+                <h3>إضافة أو تعديل كتاب (روابط خارجية)</h3>
+                <div class="form-group">
+                    <label>عنوان الكتاب:</label>
+                    <input type="text" id="inp_book_title" placeholder="اسم الكتاب">
+                </div>
+                <div class="form-group">
+                    <label>رابط غلاف الكتاب (صورة):</label>
+                    <input type="url" id="inp_book_cover_url" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>رابط ملف الكتاب (Google Drive أو غيره):</label>
+                    <input type="url" id="inp_book_pdf_url" placeholder="https://...">
+                </div>
+                <button class="btn-action" onclick="saveBookData()" id="btn-book-save">إضافة للمكتبة</button>
+            </div>
+
+            <div id="tab-manage" class="form-section">
+                <h3 style="color: var(--deep-emerald);">إدارة المنشورات</h3>
+                <div id="manage-list-container">
+                    <p style="text-align: center;">جاري جلب المنشورات...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="admin-footer">
+        <p style="font-size: 1.1rem; margin-bottom: 5px;">جميع الحقوق محفوظة للصحفي والباحث <strong>حسين كريم</strong> © 2026</p>
+        <p style="font-size: 0.95rem;">تم تصميم الموقع وبرمجته بواسطة <a href="https://uruksoft.github.io/URUK-SOFT/" target="_blank" class="developer-link">اورك سوفت للحلول البرمجية - مرتضى حسين</a></p>
+    </div>
+
+    <script>
+        function showSiteAlert(msg) {
+            const alertBox = document.getElementById('custom-alert-box');
+            document.getElementById('custom-alert-msg').innerText = msg;
+            alertBox.classList.add('show');
+            setTimeout(() => { alertBox.classList.remove('show'); }, 3000);
+        }
+
+        function handleEnter(e, func) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                func();
+            }
+        }
+
+        window.onload = function() {
+            if(sessionStorage.getItem('adminAuth') === 'true') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                document.body.style.backgroundColor = 'var(--ivory)';
+            }
+        };
+
+        // إصلاح الخلل الدقيق: مسح ID فقط إذا لم نكن في وضع "التعديل"
+        window.showTab = function(tabId, element, isEditing = false) {
+            const sections = document.getElementsByClassName('form-section');
+            for (let s of sections) s.classList.remove('active');
+            const links = document.getElementsByClassName('nav-link');
+            for (let l of links) l.classList.remove('active');
+            
+            document.getElementById(tabId).classList.add('active');
+            if(element) element.classList.add('active');
+            
+            // إذا كان الدخول للنافذة بشكل عادي (ليس للتعديل)، نمسح الذاكرة لنشر بوست جديد
+            if (!isEditing) {
+                window.currentEditId = { type: null, id: null }; 
+                document.getElementById('btn-art-save').innerText = "نشر المقال الآن";
+                document.getElementById('btn-topic-save').innerText = "نشر الموضوع";
+                document.getElementById('btn-misc-save').innerText = "نشر في المنوعات";
+                document.getElementById('btn-book-save').innerText = "إضافة للمكتبة";
+            }
+        }
+
+        window.toggleDarkMode = function() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.getElementById('theme-icon');
+            if(document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun'); icon.classList.add('fa-moon');
+            }
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        // إضافة دالة البحث query و where لمنع تكرار الأسماء
+        import { getFirestore, collection, addDoc, doc, setDoc, getDocs, getDoc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD9WG-YOaEfxMnTCtpNNsxVsro_CdXq9U0",
+            authDomain: "hussine-k.firebaseapp.com",
+            projectId: "hussine-k",
+            storageBucket: "hussine-k.firebasestorage.app",
+            messagingSenderId: "78252057011",
+            appId: "1:78252057011:web:03594435ce8e6c8c792bc6"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        window.currentEditId = { type: null, id: null };
+
+        window.loginAdmin = async function() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(!user || !pass) return showSiteAlert("الرجاء عدم ترك الحقول فارغة!");
+
+            const email = user.includes('@') ? user : user + "@admin.com";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                sessionStorage.setItem('adminAuth', 'true'); 
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                document.body.style.backgroundColor = 'var(--ivory)';
+            } catch (error) {
+                showSiteAlert("بيانات الدخول غير صحيحة!");
+            }
+        };
+
+        window.logoutAdmin = async function() {
+            await signOut(auth);
+            sessionStorage.removeItem('adminAuth');
+            window.location.href = 'index.html';
+        };
+
+        window.saveBioData = async function() {
+            const btn = document.getElementById('btn-bio-save');
+            const bioText = document.getElementById('inp_bio').value;
+            if(!bioText) return showSiteAlert("الرجاء عدم ترك الحقل فارغاً!");
+            btn.innerText = "جاري الحفظ..."; btn.disabled = true;
+            try {
+                await setDoc(doc(db, "site_data", "bio"), { content: bioText });
+                showSiteAlert("تم التحديث بنجاح!");
+            } catch (e) { showSiteAlert("حدث خطأ!"); }
+            btn.innerText = "تحديث السيرة"; btn.disabled = false;
+        };
+
+        window.saveHomeData = async function() {
+            const btn = document.getElementById('btn-home-save');
+            const welcomeText = document.getElementById('inp_welcome').value;
+            if(!welcomeText) return showSiteAlert("الرجاء عدم ترك الحقل فارغاً!");
+            btn.innerText = "جاري الحفظ..."; btn.disabled = true;
+            try {
+                await setDoc(doc(db, "site_data", "home"), { welcomeText: welcomeText });
+                showSiteAlert("تم التحديث بنجاح!");
+            } catch (e) { showSiteAlert("حدث خطأ!"); }
+            btn.innerText = "حفظ التعديلات"; btn.disabled = false;
+        };
+
+        window.saveMiscData = async function() {
+            const btn = document.getElementById('btn-misc-save');
+            const category = document.getElementById('misc-category').value;
+            const title = document.getElementById('inp_misc_title').value;
+            const imgUrl = document.getElementById('inp_misc_img').value;
+            const content = document.getElementById('inp_misc_content').value;
+            if(!title || !content) return showSiteAlert("الرجاء كتابة العنوان والنص!");
+            
+            btn.innerText = "جاري الحفظ..."; btn.disabled = true;
+            try {
+                const dataObj = { category: category, title: title, imageUrl: imgUrl, content: content, date: new Date().toLocaleDateString('ar-EG') };
+                
+                if (window.currentEditId && window.currentEditId.type === 'misc') {
+                    // تحديث منشور موجود
+                    await setDoc(doc(db, "misc", window.currentEditId.id), dataObj, { merge: true });
+                    showSiteAlert("تم التحديث بنجاح!");
+                    window.currentEditId = { type: null, id: null };
+                } else {
+                    // فحص التكرار قبل النشر الجديد
+                    const q = query(collection(db, "misc"), where("title", "==", title));
+                    const snap = await getDocs(q);
+                    if (!snap.empty) {
+                        btn.innerText = "نشر في المنوعات"; btn.disabled = false;
+                        return showSiteAlert("عذراً، هذا العنوان موجود مسبقاً! يرجى تغييره.");
+                    }
+                    // إضافة منشور جديد
+                    await addDoc(collection(db, "misc"), dataObj);
+                    showSiteAlert("تم النشر بنجاح!");
+                }
+                document.getElementById('inp_misc_title').value = '';
+                document.getElementById('inp_misc_img').value = '';
+                document.getElementById('inp_misc_content').value = '';
+            } catch (e) { showSiteAlert("حدث خطأ!"); }
+            btn.innerText = "نشر في المنوعات"; btn.disabled = false;
+        };
+
+        window.saveArticleData = async function() {
+            const btn = document.getElementById('btn-art-save');
+            const title = document.getElementById('inp_art_title').value;
+            const imgUrl = document.getElementById('inp_art_img').value;
+            const content = document.getElementById('inp_art_content').value;
+            if(!title || !content) return showSiteAlert("الرجاء كتابة العنوان والنص!");
+            
+            btn.innerText = "جاري الحفظ..."; btn.disabled = true;
+            try {
+                const dataObj = { title: title, imageUrl: imgUrl, content: content, date: new Date().toLocaleDateString('ar-EG') };
+                
+                if (window.currentEditId && window.currentEditId.type === 'articles') {
+                    await setDoc(doc(db, "articles", window.currentEditId.id), dataObj, { merge: true });
+                    showSiteAlert("تم تحديث المقال بنجاح!");
+                    window.currentEditId = { type: null, id: null };
+                } else {
+                    const q = query(collection(db, "articles"), where("title", "==", title));
+                    const snap = await getDocs(q);
+                    if (!snap.empty) {
+                        btn.innerText = "نشر المقال الآن"; btn.disabled = false;
+                        return showSiteAlert("عذراً، هذا المقال موجود مسبقاً! يرجى تغييره.");
+                    }
+                    await addDoc(collection(db, "articles"), dataObj);
+                    showSiteAlert("تم نشر المقال بنجاح!");
+                }
+                document.getElementById('inp_art_title').value = '';
+                document.getElementById('inp_art_img').value = '';
+                document.getElementById('inp_art_content').value = '';
+            } catch (e) { showSiteAlert("حدث خطأ!"); }
+            btn.innerText = "نشر المقال الآن"; btn.disabled = false;
+        };
+
+        window.saveTopicData = async function() {
+            const btn = document.getElementById('btn-topic-save');
+            const category = document.getElementById('topic-category').value;
+            const title = document.getElementById('inp_topic_title').value;
+            const imgUrl = document.getElementById('inp_topic_img').value;
+            const content = document.getElementById('inp_topic_content').value;
+            if(!title || !content) return showSiteAlert("الرجاء عدم ترك الحقول فارغة!");
+            
+            btn.innerText = "جاري الحفظ..."; btn.disabled = true;
+            try {
+                const dataObj = { category: category, title: title, imageUrl: imgUrl, content: content, date: new Date().toLocaleDateString('ar-EG') };
+                
+                if (window.currentEditId && window.currentEditId.type === 'topics') {
+                    await setDoc(doc(db, "topics", window.currentEditId.id), dataObj, { merge: true });
+                    showSiteAlert("تم تحديث الموضوع بنجاح!");
+                    window.currentEditId = { type: null, id: null };
+                } else {
+                    const q = query(collection(db, "topics"), where("title", "==", title));
+                    const snap = await getDocs(q);
+                    if (!snap.empty) {
+                        btn.innerText = "نشر الموضوع"; btn.disabled = false;
+                        return showSiteAlert("عذراً، هذا الموضوع موجود مسبقاً! يرجى تغييره.");
+                    }
+                    await addDoc(collection(db, "topics"), dataObj);
+                    showSiteAlert("تم نشر الموضوع بنجاح!");
+                }
+                document.getElementById('inp_topic_title').value = '';
+                document.getElementById('inp_topic_img').value = '';
+                document.getElementById('inp_topic_content').value = '';
+            } catch (e) { showSiteAlert("حدث خطأ!"); }
+            btn.innerText = "نشر الموضوع"; btn.disabled = false;
+        };
+
+        window.saveBookData = async function() {
+            const btn = document.getElementById('btn-book-save');
+            const title = document.getElementById('inp_book_title').value;
+            const coverUrl = document.getElementById('inp_book_cover_url').value;
+            const pdfUrl = document.getElementById('inp_book_pdf_url').value;
+
+            if(!title || !coverUrl || !pdfUrl) return showSiteAlert("الرجاء عدم ترك الحقول فارغة!");
+            
+            btn.innerText = "جاري الحفظ..."; btn.disabled = true;
+            try {
+                if (window.currentEditId && window.currentEditId.type === 'library') {
+                    await setDoc(doc(db, "library", window.currentEditId.id), { title: title, coverUrl: coverUrl, pdfUrl: pdfUrl, date: new Date().toLocaleDateString('ar-EG') }, { merge: true });
+                    showSiteAlert("تم تحديث الكتاب بنجاح!");
+                    window.currentEditId = { type: null, id: null };
+                } else {
+                    const q = query(collection(db, "library"), where("title", "==", title));
+                    const snap = await getDocs(q);
+                    if (!snap.empty) {
+                        btn.innerText = "إضافة للمكتبة"; btn.disabled = false;
+                        return showSiteAlert("عذراً، هذا الكتاب موجود مسبقاً في المكتبة.");
+                    }
+                    await addDoc(collection(db, "library"), { title: title, coverUrl: coverUrl, pdfUrl: pdfUrl, date: new Date().toLocaleDateString('ar-EG') });
+                    showSiteAlert("تمت الإضافة للمكتبة بنجاح!");
+                }
+                document.getElementById('inp_book_title').value = '';
+                document.getElementById('inp_book_cover_url').value = '';
+                document.getElementById('inp_book_pdf_url').value = '';
+            } catch(e) {
+                console.error(e);
+                showSiteAlert("حدث خطأ في الحفظ.");
+            }
+            btn.innerText = "إضافة للمكتبة"; btn.disabled = false;
+        };
+
+        window.loadManageData = async function() {
+            const container = document.getElementById('manage-list-container');
+            container.innerHTML = "<p>جاري تحميل البيانات...</p>";
+            let html = '';
+
+            try {
+                html += `<h4 style="color:var(--royal-gold); border-bottom:1px solid #ccc;">الصفحات الأساسية</h4>`;
+                const homeSnap = await getDoc(doc(db, "site_data", "home"));
+                if(homeSnap.exists()) html += `<div class="manage-item" id="item-home"><div><strong>الصفحة الرئيسية</strong></div><div><button class="btn-edit" onclick="editItem('site_data', 'home')">تعديل</button></div></div>`;
+                const bioSnap = await getDoc(doc(db, "site_data", "bio"));
+                if(bioSnap.exists()) html += `<div class="manage-item" id="item-bio"><div><strong>السيرة الذاتية</strong></div><div><button class="btn-edit" onclick="editItem('site_data', 'bio')">تعديل</button></div></div>`;
+
+                html += `<h4 style="color:var(--royal-gold); border-bottom:1px solid #ccc; margin-top:20px;">المقالات</h4>`;
+                const artSnap = await getDocs(collection(db, "articles"));
+                artSnap.forEach(doc => { html += `<div class="manage-item" id="item-${doc.id}"><div><strong>${doc.data().title}</strong></div><div><button class="btn-edit" onclick="editItem('articles', '${doc.id}')">تعديل</button><button class="btn-delete" onclick="deleteItem('articles', '${doc.id}')">حذف</button></div></div>`; });
+
+                html += `<h4 style="color:var(--royal-gold); border-bottom:1px solid #ccc; margin-top:20px;">الموضوعات</h4>`;
+                const topSnap = await getDocs(collection(db, "topics"));
+                topSnap.forEach(doc => { html += `<div class="manage-item" id="item-${doc.id}"><div><strong>${doc.data().title}</strong></div><div><button class="btn-edit" onclick="editItem('topics', '${doc.id}')">تعديل</button><button class="btn-delete" onclick="deleteItem('topics', '${doc.id}')">حذف</button></div></div>`; });
+
+                html += `<h4 style="color:var(--royal-gold); border-bottom:1px solid #ccc; margin-top:20px;">المنوعات (شعر ومعلومات)</h4>`;
+                const miscSnap = await getDocs(collection(db, "misc"));
+                miscSnap.forEach(doc => { html += `<div class="manage-item" id="item-${doc.id}"><div><strong>${doc.data().title}</strong></div><div><button class="btn-edit" onclick="editItem('misc', '${doc.id}')">تعديل</button><button class="btn-delete" onclick="deleteItem('misc', '${doc.id}')">حذف</button></div></div>`; });
+
+                html += `<h4 style="color:var(--royal-gold); border-bottom:1px solid #ccc; margin-top:20px;">المكتبة</h4>`;
+                const libSnap = await getDocs(collection(db, "library"));
+                libSnap.forEach(doc => { html += `<div class="manage-item" id="item-${doc.id}"><div><strong>${doc.data().title}</strong></div><div><button class="btn-edit" onclick="editItem('library', '${doc.id}')">تعديل</button><button class="btn-delete" onclick="deleteItem('library', '${doc.id}')">حذف</button></div></div>`; });
+
+                html += `<h4 style="color:var(--royal-gold); border-bottom:1px solid #ccc; margin-top:20px;">تعليقات الزوار</h4>`;
+                const commentsSnap = await getDocs(collection(db, "comments"));
+                commentsSnap.forEach(doc => { html += `<div class="manage-item" id="item-${doc.id}"><div><strong>${doc.data().name}</strong><br><span style="color:gray; font-size:0.9rem;">${doc.data().text}</span></div><div><button class="btn-delete" onclick="deleteItem('comments', '${doc.id}')">حذف</button></div></div>`; });
+
+                container.innerHTML = html;
+            } catch(e) { container.innerHTML = "<p style='color:red;'>فشل تحميل البيانات</p>"; }
+        };
+
+        window.editItem = async function(colName, docId) {
+            try {
+                const docSnap = await getDoc(doc(db, colName, docId));
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    window.currentEditId = { type: colName, id: docId };
+
+                    // إرسال "true" في الدالة لكي لا تمسح الذاكرة أثناء التعديل
+                    if (colName === 'articles') {
+                        document.getElementById('inp_art_title').value = data.title;
+                        document.getElementById('inp_art_img').value = data.imageUrl || '';
+                        document.getElementById('inp_art_content').value = data.content;
+                        showTab('tab-articles', document.querySelectorAll('.nav-link')[4], true);
+                        document.getElementById('btn-art-save').innerText = "حفظ التعديلات";
+                    } else if (colName === 'topics') {
+                        document.getElementById('topic-category').value = data.category;
+                        document.getElementById('inp_topic_title').value = data.title;
+                        document.getElementById('inp_topic_img').value = data.imageUrl || '';
+                        document.getElementById('inp_topic_content').value = data.content;
+                        showTab('tab-topics', document.querySelectorAll('.nav-link')[2], true);
+                        document.getElementById('btn-topic-save').innerText = "حفظ التعديلات";
+                    } else if (colName === 'misc') {
+                        document.getElementById('misc-category').value = data.category;
+                        document.getElementById('inp_misc_title').value = data.title;
+                        document.getElementById('inp_misc_img').value = data.imageUrl || '';
+                        document.getElementById('inp_misc_content').value = data.content;
+                        showTab('tab-misc', document.querySelectorAll('.nav-link')[3], true);
+                        document.getElementById('btn-misc-save').innerText = "حفظ التعديلات";
+                    } else if (colName === 'site_data') {
+                        if (docId === 'home') { document.getElementById('inp_welcome').value = data.welcomeText; showTab('tab-home', document.querySelectorAll('.nav-link')[0], true); }
+                        else if (docId === 'bio') { document.getElementById('inp_bio').value = data.content; showTab('tab-about', document.querySelectorAll('.nav-link')[1], true); }
+                    } else if (colName === 'library') {
+                        document.getElementById('inp_book_title').value = data.title;
+                        document.getElementById('inp_book_cover_url').value = data.coverUrl;
+                        document.getElementById('inp_book_pdf_url').value = data.pdfUrl;
+                        showTab('tab-library', document.querySelectorAll('.nav-link')[5], true);
+                        document.getElementById('btn-book-save').innerText = "حفظ التعديلات";
+                    }
+                }
+            } catch(e) { showSiteAlert("حدث خطأ أثناء جلب البيانات للتعديل."); }
+        };
+
+        window.deleteItem = async function(collectionName, docId) {
+            if(confirm("هل أنت متأكد أنك تريد الحذف نهائياً؟")) {
+                try {
+                    await deleteDoc(doc(db, collectionName, docId));
+                    document.getElementById(`item-${docId}`).style.display = 'none';
+                    showSiteAlert("تم الحذف بنجاح.");
+                } catch(e) { showSiteAlert("حدث خطأ أثناء الحذف!"); }
+            }
+        };
+    </script>
+</body>
+</html>

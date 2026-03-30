@@ -3,151 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الموقع الرسمي | حسين الصالحي</title>
+    <title>الموقع الرسمي | حسين كريم</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
-        :root {
-            --deep-emerald: #06402b;
-            --royal-gold: #d4af37;
-            --ivory: #fdfbf7;
-            --border-style: 15px solid;
+        :root { --deep-emerald: #06402b; --royal-gold: #d4af37; --ivory: #fdfbf7; --border-style: 15px solid; }
+        body { font-family: 'Amiri', serif; background-color: var(--ivory); margin: 0; color: #1a1a1a; background-image: url('https://www.transparenttextures.com/patterns/islamic-exercise.png'); transition: background-color 0.4s, color 0.4s; }
+        .page-border { border: 20px solid var(--deep-emerald); border-image: url('https://www.transparenttextures.com/patterns/arabesque.png') 30 round; min-height: 100vh; position: relative; }
+        header { text-align: center; padding: 80px 20px; background: linear-gradient(rgba(6, 64, 43, 0.9), rgba(6, 64, 43, 0.8)); color: var(--royal-gold); border-bottom: 5px double var(--royal-gold); }
+        .name-title { font-family: 'Reem Kufi', sans-serif; font-size: 4rem; margin: 0; letter-spacing: 2px; text-shadow: 3px 3px 0px rgba(0,0,0,0.2); display: inline-block; }
+        
+        .nav-container { display: flex; justify-content: center; align-items: center; background: var(--royal-gold); padding: 10px; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 5px; }
+        .nav-btn { background: none; border: none; font-family: 'Reem Kufi', sans-serif; font-size: 1.2rem; color: var(--deep-emerald); padding: 10px 20px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .nav-btn:hover, .nav-btn.active { background: var(--deep-emerald); color: var(--royal-gold); border-radius: 5px; }
+        
+        .search-container { position: relative; margin-right: auto; margin-left: 20px; }
+        .search-input { padding: 8px 35px 8px 15px; border-radius: 20px; border: 2px solid var(--deep-emerald); font-family: 'Amiri', serif; outline: none; background: var(--ivory); color: var(--deep-emerald); transition: 0.3s; width: 200px; }
+        .search-input:focus { width: 250px; box-shadow: 0 0 10px rgba(6, 64, 43, 0.3); }
+        .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--deep-emerald); pointer-events: none; }
+
+        .content-section { display: none; padding: 60px 5%; min-height: 600px; }
+        .active-section { display: block; animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h2 { font-family: 'Reem Kufi', sans-serif; text-align: center; color: var(--deep-emerald); font-size: 2.5rem; margin-bottom: 40px; }
+        h2::after { content: " ❃ "; display: block; color: var(--royal-gold); font-size: 1.5rem; }
+        
+        /* تصميم الشبكات */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; justify-content: center; }
+        
+        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; justify-content: center; max-width: 1000px; margin: 0 auto; }
+        .book-card { background: white; border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.4s; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; max-width: 250px; margin: 0 auto; width: 100%; }
+        .book-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--royal-gold); }
+        .book-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(6, 64, 43, 0.1); border-color: var(--royal-gold); }
+        .book-cover { width: 120px; height: 170px; object-fit: cover; border-radius: 4px; box-shadow: 3px 3px 10px rgba(0,0,0,0.15); margin-bottom: 15px; border: 1px solid #eee; transition: 0.3s; }
+        .book-card:hover .book-cover { transform: scale(1.05); }
+        .book-card h3 { font-family: 'Reem Kufi', sans-serif; color: var(--deep-emerald); margin: 0 0 10px 0; font-size: 1.1rem; line-height: 1.4; }
+        .book-card .btn-download { display: inline-block; margin-top: auto; padding: 8px 15px; background: var(--deep-emerald); color: var(--royal-gold); text-decoration: none; border-radius: 20px; font-family: 'Reem Kufi', sans-serif; transition: 0.3s; font-weight: bold; border: 2px solid transparent; font-size: 0.9rem; width: 80%; }
+        .book-card .btn-download:hover { background: transparent; color: var(--deep-emerald); border-color: var(--deep-emerald); }
+
+        .post-card { background: white; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 25px; margin: 0 auto 30px auto; max-width: 850px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; gap: 25px; align-items: flex-start; transition: 0.3s; }
+        .post-card:hover { box-shadow: 0 8px 25px rgba(6, 64, 43, 0.1); border-color: var(--royal-gold); transform: translateY(-3px); }
+        .article-img { width: 140px; height: 190px; object-fit: cover; border-radius: 8px; border: 2px solid var(--royal-gold); box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-shrink: 0; transition: transform 0.3s; }
+        .article-img:hover { transform: scale(1.05); }
+        .post-content { flex: 1; min-width: 200px; width: 100%; }
+        .post-title { color: var(--deep-emerald); font-family: 'Reem Kufi', sans-serif; font-size: 1.6rem; margin: 0 0 10px 0; line-height: 1.4; }
+        .post-badge { background: var(--royal-gold); color: var(--deep-emerald); padding: 3px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+        .post-text { white-space: pre-wrap; font-size: 1.15rem; line-height: 1.8; color: var(--text-color); margin: 0; }
+        .post-date { color: gray; font-size: 0.85rem; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; }
+        
+        @media (max-width: 600px) {
+            .post-card { flex-direction: column; align-items: center; text-align: center; padding: 20px; }
+            .article-img { width: 100%; height: auto; max-height: 250px; margin-bottom: 15px; }
         }
 
-        body {
-            font-family: 'Amiri', serif;
-            background-color: var(--ivory);
-            margin: 0;
-            color: #1a1a1a;
-            /* زخرفة إسلامية واضحة في الخلفية */
-            background-image: url('https://www.transparenttextures.com/patterns/islamic-exercise.png');
-        }
+        .social-card { background: white; border: 2px solid var(--royal-gold); padding: 30px; text-align: center; position: relative; box-shadow: 10px 10px 0px var(--deep-emerald); transition: 0.4s; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .social-card:hover { transform: scale(1.05); box-shadow: 5px 5px 0px var(--royal-gold); background-color: var(--ivory); }
+        .social-icon { font-size: 3rem; color: var(--royal-gold); margin-bottom: 15px; transition: 0.3s; }
+        .social-card:hover .social-icon { color: var(--deep-emerald); }
+        .social-card h3 { font-family: 'Reem Kufi', sans-serif; color: var(--deep-emerald); margin: 0; font-size: 1.5rem; }
 
-        /* إطار زخرفي خارجي للموقع بالكامل */
-        .page-border {
-            border: 20px solid var(--deep-emerald);
-            border-image: url('https://www.transparenttextures.com/patterns/arabesque.png') 30 round;
-            min-height: 100vh;
-            position: relative;
-        }
+        .comments-wrapper { max-width: 650px; margin: 0 auto; }
+        .comment-box { background: white; border: 2px solid var(--royal-gold); padding: 25px; border-radius: 15px; margin-bottom: 40px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .comment-input { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 8px; font-family: 'Amiri', serif; font-size: 1.05rem; box-sizing: border-box; background: #fafafa; transition: 0.3s; outline: none; }
+        .comment-input:focus { border-color: var(--deep-emerald); background: white; box-shadow: 0 0 8px rgba(6, 64, 43, 0.1); }
+        .comment-btn { background: var(--deep-emerald); color: var(--royal-gold); border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-family: 'Reem Kufi', serif; font-size: 1.1rem; width: 100%; transition: 0.3s; font-weight: bold; }
+        .comment-btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(6, 64, 43, 0.2); }
+        .visitor-comment { border-bottom: 1px solid #eee; padding: 20px 0; text-align: right; }
+        .visitor-comment strong { color: var(--deep-emerald); font-family: 'Reem Kufi', sans-serif; font-size: 1.2rem; display: block; margin-bottom: 8px; }
+        .visitor-comment p { margin: 0 0 8px 0; font-size: 1.1rem; line-height: 1.6; white-space: pre-wrap; color: var(--text-color); }
+        .visitor-comment small { color: gray; font-size: 0.85rem; }
 
-        /* الهيدر والاسم */
-        header {
-            text-align: center;
-            padding: 80px 20px;
-            background: linear-gradient(rgba(6, 64, 43, 0.9), rgba(6, 64, 43, 0.8));
-            color: var(--royal-gold);
-            border-bottom: 5px double var(--royal-gold);
-        }
+        footer { background: var(--deep-emerald); color: var(--royal-gold); text-align: center; padding: 40px; border-top: 5px solid var(--royal-gold); position: relative; }
+        .footer-nav { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 25px; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 20px; }
+        .footer-link { background: none; border: none; color: var(--ivory); font-family: 'Reem Kufi', sans-serif; font-size: 1.1rem; cursor: pointer; transition: 0.3s; text-decoration: none; }
+        .footer-link:hover { color: var(--royal-gold); transform: scale(1.05); }
+        .visitor-counter { font-family: 'Reem Kufi', sans-serif; font-size: 1.2rem; margin-top: 15px; background: rgba(0,0,0,0.2); display: inline-block; padding: 5px 15px; border-radius: 20px; border: 1px solid var(--royal-gold); }
+        .copyright-text { font-size: 1rem; margin-top: 10px; color: var(--ivory); }
+        .developer-link { color: var(--royal-gold); text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block; font-family: 'Reem Kufi', sans-serif; }
+        .developer-link:hover { text-shadow: 0 0 10px var(--royal-gold); transform: scale(1.02); }
+        
+        .dark-mode-btn { position: absolute; top: 20px; left: 20px; z-index: 1000; background: rgba(253, 251, 247, 0.9); border: 1px solid var(--royal-gold); color: var(--deep-emerald); padding: 8px 15px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: 0.3s; }
+        .dark-mode-btn:hover { background: var(--royal-gold); color: var(--deep-emerald); transform: scale(1.1); }
+        
+        .custom-alert { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: var(--deep-emerald); color: var(--royal-gold); padding: 15px 30px; border-radius: 8px; z-index: 10000; box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-family: 'Reem Kufi', sans-serif; font-size: 1.2rem; text-align: center; border: 2px solid var(--royal-gold); transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 10px; font-weight: bold; min-width: 250px; }
+        .custom-alert.show { top: 30px; }
 
-        .name-title {
-            font-family: 'Reem Kufi', sans-serif;
-            font-size: 4rem;
-            margin: 0;
-            letter-spacing: 2px;
-            text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
-        }
+        .admin-login-btn { background: none; border: none; color: var(--royal-gold); cursor: pointer; font-size: 1.5rem; margin-top: 15px; opacity: 0.5; transition: 0.3s; }
+        .admin-login-btn:hover { opacity: 1; transform: scale(1.1); }
+        .admin-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(6, 64, 43, 0.85); backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center; direction: rtl; }
+        .admin-modal-content { background: var(--ivory); padding: 40px; border-radius: 15px; border: 2px solid var(--royal-gold); text-align: center; width: 320px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); position: relative; animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes modalPop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.8rem; color: var(--deep-emerald); cursor: pointer; transition: 0.3s; }
+        .close-modal:hover { color: red; }
+        .admin-modal-content h3 { font-family: 'Reem Kufi', sans-serif; color: var(--deep-emerald); margin-bottom: 20px; font-size: 1.5rem; }
+        .admin-modal-content input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--royal-gold); border-radius: 8px; font-family: 'Amiri', serif; box-sizing: border-box; background: white; }
+        .admin-modal-content button { background: var(--deep-emerald); color: var(--royal-gold); border: none; padding: 12px; border-radius: 8px; font-family: 'Reem Kufi', sans-serif; cursor: pointer; width: 100%; font-size: 1.2rem; font-weight: bold; transition: 0.3s; }
+        .admin-modal-content button:hover { background: #04291c; }
 
-        /* نظام الأقسام (التبويبات) */
-        .nav-container {
-            display: flex;
-            justify-content: center;
-            background: var(--royal-gold);
-            padding: 10px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: var(--ivory); min-width: 160px; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); z-index: 1000; border: 2px solid var(--royal-gold); border-radius: 5px; text-align: right; }
+        .dropdown-content a { color: var(--deep-emerald); padding: 12px 16px; text-decoration: none; display: block; font-family: 'Reem Kufi', sans-serif; border-bottom: 1px solid rgba(212, 175, 55, 0.2); transition: 0.3s; cursor: pointer; }
+        .dropdown-content a:last-child { border-bottom: none; }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a:hover { background-color: var(--deep-emerald); color: var(--royal-gold); }
 
-        .nav-btn {
-            background: none;
-            border: none;
-            font-family: 'Reem Kufi', sans-serif;
-            font-size: 1.2rem;
-            color: var(--deep-emerald);
-            padding: 10px 25px;
-            cursor: pointer;
-            transition: 0.3s;
-            font-weight: bold;
-        }
-
-        .nav-btn:hover, .nav-btn.active {
-            background: var(--deep-emerald);
-            color: var(--royal-gold);
-            border-radius: 5px;
-        }
-
-        /* محتوى الأقسام */
-        .content-section {
-            display: none; /* مخفي افتراضياً */
-            padding: 60px 10% ;
-            min-height: 600px;
-        }
-
-        .active-section {
-            display: block;
-            animation: fadeIn 0.8s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* زخرفة العناوين */
-        h2 {
-            font-family: 'Reem Kufi', sans-serif;
-            text-align: center;
-            color: var(--deep-emerald);
-            font-size: 2.5rem;
-            margin-bottom: 40px;
-        }
-
-        h2::after {
-            content: " ❃ ";
-            display: block;
-            color: var(--royal-gold);
-            font-size: 1.5rem;
-        }
-
-        /* بطاقات الكتب الفاخرة */
-        .book-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-        }
-
-        .book-card {
-            background: white;
-            border: 2px solid var(--royal-gold);
-            padding: 20px;
-            text-align: center;
-            position: relative;
-            box-shadow: 10px 10px 0px var(--deep-emerald);
-            transition: 0.4s;
-        }
-
-        .book-card:hover {
-            transform: scale(1.05);
-            box-shadow: 5px 5px 0px var(--royal-gold);
-        }
-
-        /* الفوتر */
-        footer {
-            background: var(--deep-emerald);
-            color: var(--royal-gold);
-            text-align: center;
-            padding: 40px;
-            border-top: 5px solid var(--royal-gold);
-        }
-
+        body.dark-mode { --ivory: #121212; --deep-emerald: #0b2e1f; color: #e0e0e0 !important; }
+        body.dark-mode h2, body.dark-mode p, body.dark-mode li { color: #e0e0e0 !important; }
+        body.dark-mode .social-card, body.dark-mode .book-card, body.dark-mode .admin-modal-content, body.dark-mode .dropdown-content, body.dark-mode .comment-box, body.dark-mode .post-card { background-color: #1e1e1e; border-color: var(--royal-gold); }
+        body.dark-mode .nav-btn, body.dark-mode .dropdown-content a { color: var(--royal-gold); }
+        body.dark-mode .nav-btn:hover, body.dark-mode .nav-btn.active { background: var(--royal-gold); color: var(--deep-emerald); }
+        body.dark-mode .search-input, body.dark-mode .comment-input { background: #2a2a2a; color: var(--royal-gold); border-color: rgba(212, 175, 55, 0.5); }
+        body.dark-mode .comment-input:focus { border-color: var(--royal-gold); }
+        body.dark-mode .search-icon { color: var(--royal-gold); }
+        body.dark-mode .visitor-comment strong { color: var(--royal-gold); }
+        body.dark-mode .visitor-comment { border-bottom-color: #333; }
+        body.dark-mode .book-cover { border-color: #444; }
+        body.dark-mode .book-card .btn-download { background: var(--royal-gold); color: #1e1e1e; }
+        body.dark-mode .book-card .btn-download:hover { background: transparent; color: var(--royal-gold); border-color: var(--royal-gold); }
+        body.dark-mode .article-img { border-color: #555; }
+        body.dark-mode .post-date { border-top-color: #333; color: #aaa; }
     </style>
 </head>
 <body>
 
+<div id="custom-alert-box" class="custom-alert">
+    <i class="fas fa-bell"></i> <span id="custom-alert-msg">رسالة تنبيه</span>
+</div>
+
 <div class="page-border">
+
+    <button class="dark-mode-btn" onclick="toggleDarkMode()" title="الوضع الليلي">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
     <header>
         <div data-aos="fade-down">
             <h1 class="name-title">حسين كريم</h1>
@@ -158,82 +149,419 @@
     <div class="nav-container">
         <button class="nav-btn active" onclick="openSection(event, 'home')">الرئيسية</button>
         <button class="nav-btn" onclick="openSection(event, 'bio')">السيرة الذاتية</button>
+        
+        <div class="dropdown">
+            <button class="nav-btn"><span>الموضوعات</span> <i class="fas fa-caret-down" style="font-size: 0.9rem;"></i></button>
+            <div class="dropdown-content">
+                <a onclick="renderCategory('topics', 'political', 'سياسية')">سياسية</a>
+                <a onclick="renderCategory('topics', 'economic', 'اقتصادية')">اقتصادية</a>
+                <a onclick="renderCategory('topics', 'cultural', 'ثقافية')">ثقافية</a>
+                <a onclick="renderCategory('topics', 'social', 'اجتماعية')">اجتماعية</a>
+                <a onclick="renderCategory('topics', 'religious', 'دينية')">دينية</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="nav-btn"><span>منوعات</span> <i class="fas fa-caret-down" style="font-size: 0.9rem;"></i></button>
+            <div class="dropdown-content">
+                <a onclick="renderCategory('misc', 'general', 'معلومات عامة')">معلومات عامة</a>
+                <a onclick="renderCategory('misc', 'poetry', 'شعر')">شعر</a>
+            </div>
+        </div>
+
         <button class="nav-btn" onclick="openSection(event, 'library')">المكتبة</button>
         <button class="nav-btn" onclick="openSection(event, 'articles')">المقالات</button>
+        <button class="nav-btn" onclick="openSection(event, 'comments-section')">التعليقات</button>
+        <button class="nav-btn" onclick="openSection(event, 'contact')">تواصل معي</button>
+
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="search" id="searchInput" class="search-input" onkeyup="globalSearch()" placeholder="بحث شامل في الموقع..." autocomplete="off">
+        </div>
     </div>
 
     <section id="home" class="content-section active-section">
         <h2>مرحباً بكم في الموقع الرسمي</h2>
-        <p style="text-align: center; font-size: 1.4rem;">
-            هذا الفضاء مخصص لنتاج الأستاذ حسين كريم ة، 
-            انتظرونا قريباً الموقع تحت العمل حالياً والتطوير
-        </p>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p id="home-content" style="text-align: center; font-size: 1.4rem; line-height: 1.8;"></p>
+        </div>
     </section>
 
     <section id="bio" class="content-section">
         <h2>عن حسين كريم</h2>
-        <div style="background: rgba(212, 175, 55, 0.1); padding: 30px; border-right: 10px solid var(--royal-gold);">
-            <p> حسين كريم باحث متمكن في التراث الإسلامي وله مساهمات أدبية في الشعر  ...</p>
-            <ul>
-                <li>كلاوجي درجة اولى  (مثال)</li>
-                <li>حاصل على جائزة نوبل للسلام في الجالحية</li>
-            </ul>
+        <div style="background: rgba(212, 175, 55, 0.1); padding: 40px; border-right: 10px solid var(--royal-gold); max-width: 900px; margin: 0 auto; border-radius: 10px;">
+            <p id="bio-content" style="font-size: 1.25rem; line-height: 2; white-space: pre-wrap; margin:0;"></p>
         </div>
+    </section>
+
+    <section id="dynamic-view" class="content-section">
+        <h2 id="dynamic-title">المحتوى</h2>
+        <div id="dynamic-container"></div>
     </section>
 
     <section id="library" class="content-section">
         <h2>المؤلفات والكتب</h2>
-        <div class="book-grid">
-            <div class="book-card">
-                <h3>كتاب: احباب الروح </h3>
-                <p>دراسة عن الكلاوات والتسليك </p>
-            </div>
-            <div class="book-card">
-                <h3>ديوان: قوافي التمضرط</h3>
-                <p>مجموعة شعرية في الأدب الكلاوات</p>
-            </div>
-        </div>
+        <div class="library-grid" id="library-container"></div>
     </section>
 
     <section id="articles" class="content-section">
         <h2>أحدث المقالات والبحوث</h2>
-        <article style="border-bottom: 1px solid #ccc; padding: 20px 0;">
-            <h3>مقال: أثر خباثةالناصرية في العراق وعلى العراقيين</h3>
-            <p>تاريخ النشر: مارس 2026</p>
-        </article>
+        <div id="articles-container"></div>
+    </section>
+
+    <section id="search-results-view" class="content-section">
+        <h2>نتائج البحث الشامل</h2>
+        <div id="search-results-container"></div>
+    </section>
+
+    <section id="comments-section" class="content-section">
+        <h2>سجل الزوار والتعليقات</h2>
+        <div class="comments-wrapper">
+            <div class="comment-box">
+                <input type="text" id="visitor-name" class="comment-input" placeholder="اسمك الكريم (اختياري)" autocomplete="off" onkeypress="handleEnter(event, postVisitorComment)">
+                <textarea id="visitor-comment" class="comment-input" placeholder="اكتب تعليقك هنا أو شاركنا رأيك... (اضغط Enter للإرسال)" rows="4" onkeypress="handleEnter(event, postVisitorComment)"></textarea>
+                <button onclick="postVisitorComment()" class="comment-btn" id="btn-post-comment">إرسال التعليق</button>
+            </div>
+            <div id="comments-container">
+                <p style="text-align: center;">جاري تحميل التعليقات...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="content-section">
+        <h2>قنوات التواصل الرسمي</h2>
+        <div class="grid-container" style="max-width: 1000px; margin: 0 auto;">
+            <a href="https://t.me/Hkthe" target="_blank" class="social-card" data-aos="flip-up">
+                <i class="fab fa-telegram social-icon"></i>
+                <h3>تليجرام</h3>
+            </a>
+            <a href="https://www.instagram.com/h_k.th?igsh=YXVkNHJuMHhybzF1" target="_blank" class="social-card" data-aos="flip-up" data-aos-delay="100">
+                <i class="fab fa-instagram social-icon"></i>
+                <h3>إنستجرام</h3>
+            </a>
+            <a href="https://wa.me/9647800958578" target="_blank" class="social-card" data-aos="flip-up" data-aos-delay="200">
+                <i class="fab fa-whatsapp social-icon"></i>
+                <h3>واتساب</h3>
+            </a>
+            <a href="https://www.facebook.com/share/1FHiFdfaVR/?mibextid=wwXIfr" target="_blank" class="social-card" data-aos="flip-up" data-aos-delay="300">
+                <i class="fab fa-facebook social-icon"></i>
+                <h3>فيسبوك</h3>
+            </a>
+        </div>
+        
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h3 style="color: var(--deep-emerald); text-align: center; margin-top: 60px; font-family: 'Reem Kufi', sans-serif; font-size: 1.8rem;">موقعنا - محافظة الناصرية، منطقة الثورة</h3>
+            <iframe src="https://maps.google.com/maps?q=محافظة%20الناصرية%20منطقة%20الثورة&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="350" style="border:2px solid var(--royal-gold); border-radius: 15px; margin-top: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);" allowfullscreen="" loading="lazy"></iframe>
+        </div>
     </section>
 
     <footer>
-        <p>جميع الحقوق محفوظة  حسين كريم &copy; 2026</p>
+        <div class="footer-nav">
+            <button class="footer-link" onclick="openSection(event, 'home')">الرئيسية</button>
+            <button class="footer-link" onclick="openSection(event, 'bio')">السيرة الذاتية</button>
+            <button class="footer-link" onclick="openSection(event, 'library')">المكتبة</button>
+            <button class="footer-link" onclick="openSection(event, 'articles')">المقالات</button>
+            <button class="footer-link" onclick="openSection(event, 'comments-section')">التعليقات</button>
+            <button class="footer-link" onclick="openSection(event, 'contact')">تواصل معي</button>
+        </div>
+
+        <p style="font-size: 1.1rem; margin-bottom: 5px;">جميع الحقوق محفوظة للصحفي والباحث <strong>حسين كريم</strong> © 2026</p>
+        
+        <p class="copyright-text">تم تصميم الموقع وبرمجته بواسطة <a href="https://uruksoft.github.io/URUK-SOFT/" target="_blank" class="developer-link">اورك سوفت للحلول البرمجية - مرتضى حسين</a></p>
+        
+        <div class="visitor-counter">
+            <i class="fas fa-users"></i> عدد الزوار: <span id="visitor-count-display">...</span>
+        </div>
+        <br>
+        <button class="admin-login-btn" ondblclick="document.getElementById('adminModal').style.display='flex'" title="اضغط مرتين لدخول الإدارة">
+            <i class="fas fa-user-shield"></i>
+        </button>
     </footer>
+</div>
+
+<div id="adminModal" class="admin-modal">
+    <div class="admin-modal-content">
+        <span class="close-modal" onclick="document.getElementById('adminModal').style.display='none'">×</span>
+        <i class="fas fa-lock" style="font-size: 3rem; color: var(--royal-gold); margin-bottom: 15px;"></i>
+        <h3>بوابة الإدارة المركزية</h3>
+        <input type="text" id="adminUser" placeholder="اسم المستخدم" autocomplete="username" onkeypress="handleEnter(event, loginAdmin)">
+        <input type="password" id="adminPass" placeholder="كلمة المرور" autocomplete="current-password" onkeypress="handleEnter(event, loginAdmin)">
+        <button onclick="loginAdmin()">تسجيل الدخول</button>
+        <button onclick="document.getElementById('adminModal').style.display='none'" style="background: transparent; border: 2px solid var(--deep-emerald); color: var(--deep-emerald); margin-top: 10px;">رجوع الى الصفحة الرئيسية</button>
+    </div>
 </div>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init();
+    AOS.init({ duration: 1000, once: true });
+    window.siteDataCache = { articles: [], topics: [], library: [], misc: [] };
+    window.lastActiveSection = 'home';
+
+    function showSiteAlert(msg) {
+        const alertBox = document.getElementById('custom-alert-box');
+        document.getElementById('custom-alert-msg').innerText = msg;
+        alertBox.classList.add('show');
+        setTimeout(() => { alertBox.classList.remove('show'); }, 3000);
+    }
+
+    function handleEnter(e, func) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            func();
+        }
+    }
 
     function openSection(evt, sectionName) {
+        document.getElementById('searchInput').value = '';
+        window.lastActiveSection = sectionName;
+        
         var i, content, navlinks;
-        
-        // إخفاء جميع الأقسام
         content = document.getElementsByClassName("content-section");
-        for (i = 0; i < content.length; i++) {
-            content[i].classList.remove("active-section");
-        }
-
-        // إزالة الكلاس النشط من الأزرار
+        for (i = 0; i < content.length; i++) { content[i].classList.remove("active-section"); }
         navlinks = document.getElementsByClassName("nav-btn");
-        for (i = 0; i < navlinks.length; i++) {
-            navlinks[i].classList.remove("active");
+        for (i = 0; i < navlinks.length; i++) { navlinks[i].classList.remove("active"); }
+        document.getElementById(sectionName).classList.add("active-section");
+        
+        if(evt && !evt.currentTarget.classList.contains("dropdown-content") && evt.currentTarget.tagName === "BUTTON") {
+             if(evt.currentTarget.classList.contains("nav-btn")) evt.currentTarget.classList.add("active");
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function generateArticleHTML(data, typeText) {
+        let imgHtml = data.imageUrl ? `<img src="${data.imageUrl}" class="article-img" alt="صورة مرفقة">` : '';
+        return `<article class="post-card" data-aos="fade-up">
+            ${imgHtml}
+            <div class="post-content">
+                <h3 class="post-title">${data.title}</h3>
+                <span class="post-badge">${typeText}</span>
+                <p class="post-text">${data.content}</p>
+                <p class="post-date"><i class="fas fa-calendar-alt"></i> تاريخ النشر: ${data.date}</p>
+            </div>
+        </article>`;
+    }
+
+    function generateBookHTML(data) {
+        const cover = data.coverUrl || 'https://via.placeholder.com/300x400?text=بدون+غلاف';
+        return `<div class="book-card" data-aos="zoom-in">
+            <img src="${cover}" alt="${data.title}" class="book-cover">
+            <h3>${data.title}</h3>
+            <a href="${data.pdfUrl}" target="_blank" class="btn-download">تحميل / قراءة PDF</a>
+        </div>`;
+    }
+
+    function renderCategory(collectionName, categoryCode, categoryNameAr) {
+        document.getElementById('searchInput').value = '';
+        window.lastActiveSection = 'dynamic-view';
+        
+        document.querySelectorAll(".content-section").forEach(s => s.classList.remove("active-section"));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.getElementById('dynamic-view').classList.add("active-section");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        document.getElementById('dynamic-title').innerText = categoryNameAr;
+        const container = document.getElementById('dynamic-container');
+        
+        let targetArray = collectionName === 'topics' ? window.siteDataCache.topics : window.siteDataCache.misc;
+        let filtered = targetArray.filter(item => item.category === categoryCode);
+        
+        if(filtered.length === 0) {
+            container.innerHTML = "<p style='text-align:center; font-size:1.2rem;'>لا يوجد محتوى في هذا القسم حالياً.</p>";
+            return;
         }
 
-        // إظهار القسم المطلوب وإضافة كلاس نشط للزر
-        document.getElementById(sectionName).classList.add("active-section");
-        evt.currentTarget.classList.add("active");
-        
-        // تمرير الصفحة للأعلى عند التبديل
-        window.scrollTo(0, 0);
+        let html = '';
+        filtered.forEach(data => { html += generateArticleHTML(data, categoryNameAr); });
+        container.innerHTML = html;
     }
+
+    function globalSearch() {
+        let input = document.getElementById('searchInput').value.toLowerCase().trim();
+        let resultsSection = document.getElementById('search-results-view');
+        let resultsContainer = document.getElementById('search-results-container');
+
+        if (input === '') {
+            resultsSection.classList.remove('active-section');
+            document.getElementById(window.lastActiveSection).classList.add('active-section');
+            return;
+        }
+
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active-section'));
+        resultsSection.classList.add('active-section');
+        
+        let foundAny = false;
+        let html = '';
+
+        window.siteDataCache.articles.forEach(item => {
+            if(item.title.toLowerCase().includes(input) || item.content.toLowerCase().includes(input)) {
+                html += generateArticleHTML(item, 'مقال'); foundAny = true;
+            }
+        });
+
+        window.siteDataCache.topics.forEach(item => {
+            if(item.title.toLowerCase().includes(input) || item.content.toLowerCase().includes(input)) {
+                html += generateArticleHTML(item, 'موضوع'); foundAny = true;
+            }
+        });
+
+        window.siteDataCache.misc.forEach(item => {
+            if(item.title.toLowerCase().includes(input) || item.content.toLowerCase().includes(input)) {
+                html += generateArticleHTML(item, 'منوعات'); foundAny = true;
+            }
+        });
+
+        let booksHtml = '<div class="library-grid">';
+        let foundBook = false;
+        window.siteDataCache.library.forEach(item => {
+            if(item.title.toLowerCase().includes(input)) {
+                booksHtml += generateBookHTML(item); foundBook = true; foundAny = true;
+            }
+        });
+        booksHtml += '</div>';
+        
+        if(foundBook) html += `<h3 style="color:var(--royal-gold); margin-top:30px; text-align:center;">كتب مطابقة:</h3>` + booksHtml;
+
+        if(!foundAny) {
+            resultsContainer.innerHTML = '<p style="text-align:center; font-size:1.2rem;">لم يتم العثور على نتائج مطابقة لبحثك.</p>';
+        } else {
+            resultsContainer.innerHTML = html;
+        }
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const icon = document.getElementById('theme-icon');
+        if(document.body.classList.contains('dark-mode')) {
+            icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
+        } else {
+            icon.classList.remove('fa-sun'); icon.classList.add('fa-moon');
+        }
+    }
+</script>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, increment } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD9WG-YOaEfxMnTCtpNNsxVsro_CdXq9U0",
+        authDomain: "hussine-k.firebaseapp.com",
+        projectId: "hussine-k",
+        storageBucket: "hussine-k.firebasestorage.app",
+        messagingSenderId: "78252057011",
+        appId: "1:78252057011:web:03594435ce8e6c8c792bc6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    window.loginAdmin = async function() {
+        const user = document.getElementById('adminUser').value;
+        const pass = document.getElementById('adminPass').value;
+        if(!user || !pass) return showSiteAlert("الرجاء إدخال اسم المستخدم وكلمة المرور!");
+
+        const email = user.includes('@') ? user : user + "@admin.com";
+        try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            sessionStorage.setItem('adminAuth', 'true');
+            window.location.href = 'admin.html';
+        } catch (error) {
+            showSiteAlert("بيانات الدخول غير صحيحة، يرجى التأكد.");
+        }
+    };
+
+    window.postVisitorComment = async function() {
+        const btn = document.getElementById('btn-post-comment');
+        const name = document.getElementById('visitor-name').value.trim() || "زائر كريم";
+        const text = document.getElementById('visitor-comment').value.trim();
+
+        if(!text) return showSiteAlert("الرجاء كتابة تعليقك قبل الإرسال.");
+        btn.innerText = "جاري الإرسال..."; btn.disabled = true;
+
+        try {
+            await addDoc(collection(db, "comments"), {
+                name: name, text: text, date: new Date().toLocaleDateString('ar-EG'), timestamp: Date.now()
+            });
+            document.getElementById('visitor-comment').value = '';
+            showSiteAlert("تم إرسال تعليقك بنجاح، شكراً لمشاركتك!");
+            loadCommentsData(); 
+        } catch(e) { showSiteAlert("حدث خطأ أثناء إرسال التعليق."); }
+        btn.innerText = "إرسال التعليق"; btn.disabled = false;
+    };
+
+    window.loadCommentsData = async function() {
+        const container = document.getElementById('comments-container');
+        try {
+            const snap = await getDocs(collection(db, "comments"));
+            let list = [];
+            snap.forEach(d => list.push(d.data()));
+            list.sort((a, b) => b.timestamp - a.timestamp);
+
+            let html = '';
+            list.forEach(data => {
+                html += `<div class="visitor-comment">
+                    <strong><i class="fas fa-user-circle"></i> ${data.name}</strong>
+                    <p>${data.text}</p>
+                    <small><i class="fas fa-clock"></i> ${data.date}</small>
+                </div>`;
+            });
+            container.innerHTML = html === '' ? "<p style='text-align:center; font-size:1.1rem;'>كن أول من يكتب تعليقاً!</p>" : html;
+        } catch(e) { container.innerHTML = "<p style='text-align:center; color:red;'>تعذر جلب التعليقات.</p>"; }
+    };
+
+    async function updateVisitorCount() {
+        try {
+            const visitRef = doc(db, "site_data", "visits_counter");
+            if (!sessionStorage.getItem("hasVisited")) {
+                await setDoc(visitRef, { count: increment(1) }, { merge: true });
+                sessionStorage.setItem("hasVisited", "true");
+            }
+            const snap = await getDoc(visitRef);
+            document.getElementById('visitor-count-display').innerText = snap.exists() ? snap.data().count : "1";
+        } catch (e) { document.getElementById('visitor-count-display').innerText = "---"; }
+    }
+
+    window.loadSiteData = async function() {
+        try {
+            const bioDoc = await getDoc(doc(db, "site_data", "bio"));
+            if(bioDoc.exists()) document.getElementById('bio-content').innerText = bioDoc.data().content || "";
+
+            const homeDoc = await getDoc(doc(db, "site_data", "home"));
+            if(homeDoc.exists()) document.getElementById('home-content').innerText = homeDoc.data().welcomeText || "";
+
+            const artSnap = await getDocs(collection(db, "articles"));
+            let artHtml = '';
+            artSnap.forEach(d => {
+                const data = {id: d.id, ...d.data()};
+                window.siteDataCache.articles.push(data);
+                artHtml += generateArticleHTML(data, 'مقال');
+            });
+            document.getElementById('articles-container').innerHTML = artHtml === '' ? "<p style='text-align:center; font-size:1.2rem;'>لم يتم نشر مقالات بعد.</p>" : artHtml;
+
+            const libSnap = await getDocs(collection(db, "library"));
+            let libHtml = '';
+            libSnap.forEach(d => {
+                const data = {id: d.id, ...d.data()};
+                window.siteDataCache.library.push(data);
+                libHtml += generateBookHTML(data);
+            });
+            document.getElementById('library-container').innerHTML = libHtml === '' ? "<p style='text-align:center; grid-column: 1 / -1; font-size:1.2rem;'>المكتبة قيد التحديث.</p>" : libHtml;
+
+            const topSnap = await getDocs(collection(db, "topics"));
+            topSnap.forEach(d => window.siteDataCache.topics.push({id: d.id, ...d.data()}));
+
+            const miscSnap = await getDocs(collection(db, "misc"));
+            miscSnap.forEach(d => window.siteDataCache.misc.push({id: d.id, ...d.data()}));
+
+            loadCommentsData();
+            updateVisitorCount();
+
+        } catch(e) { console.error("خطأ في جلب البيانات: ", e); }
+    };
+
+    loadSiteData();
 </script>
 
 </body>
