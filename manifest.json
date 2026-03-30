@@ -1,0 +1,21 @@
+{
+  "name": "حسين كريم - الموقع الرسمي",
+  "short_name": "حسين كريم",
+  "description": "الموقع الرسمي للصحفي والباحث حسين كريم",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#06402b",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/06402b/d4af37?text=HK",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/06402b/d4af37?text=HK",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
